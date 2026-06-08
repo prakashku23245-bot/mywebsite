@@ -3,52 +3,455 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dummy Page</title>
+    <title>LaunchPad Landing Page</title>
     <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #111827;
+            --surface-soft: rgba(255, 255, 255, 0.06);
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --card: #1e293b;
+            --border: rgba(148, 163, 184, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            margin-top: 50px;
-            background-color: #f4f4f4;
+            margin: 0;
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, rgba(59, 130, 246, 0.16), transparent 30%),
+                        linear-gradient(180deg, #020617 0%, #0f172a 100%);
+            color: var(--text);
+            min-height: 100vh;
         }
-        .container {
-            background: white;
-            padding: 20px;
-            margin: auto;
-            width: 60%;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+
+        img {
+            max-width: 100%;
+            display: block;
         }
-        h1 {
-            color: #333;
+
+        a {
+            color: inherit;
+            text-decoration: none;
         }
-        p {
-            color: #666;
+
+        header {
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
         }
-        button {
-            padding: 10px 20px;
-            border: none;
-            background: #0078d4;
+
+        .brand {
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            align-items: center;
+            padding: 80px 32px 48px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-copy {
+            max-width: 620px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #7dd3fc;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            font-size: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 32px;
+            height: 2px;
+            background: #7dd3fc;
+            display: inline-block;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 4vw, 4.5rem);
+            line-height: 1.02;
+            margin: 0;
+            letter-spacing: -0.05em;
+        }
+
+        .hero p {
+            margin: 24px 0 0;
+            max-width: 560px;
+            color: var(--muted);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .button-primary,
+        .button-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 52px;
+            border-radius: 999px;
+            padding: 0 26px;
+            font-weight: 600;
+            border: 1px solid transparent;
+            transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .button-primary {
+            background: var(--primary);
             color: white;
-            border-radius: 4px;
-            cursor: pointer;
         }
-        button:hover {
-            background: #005ea2;
+
+        .button-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .button-secondary {
+            color: var(--text);
+            border-color: rgba(148, 163, 184, 0.3);
+            background: rgba(255,255,255,0.04);
+        }
+
+        .hero-visual {
+            position: relative;
+            padding: 2rem;
+            border-radius: 32px;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.9), rgba(17, 24, 39, 0.98));
+            box-shadow: 0 32px 80px rgba(15, 23, 42, 0.45);
+            overflow: hidden;
+        }
+
+        .hero-visual::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.18), transparent 25%),
+                        radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.16), transparent 20%);
+            pointer-events: none;
+        }
+
+        .hero-visual img {
+            border-radius: 24px;
+            box-shadow: 0 28px 60px rgba(0, 0, 0, 0.25);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 32px;
+        }
+
+        .stat {
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 22px;
+            background: rgba(255, 255, 255, 0.03);
+            text-align: left;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: white;
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .section {
+            padding: 64px 32px;
+            max-width: 1160px;
+            margin: 0 auto;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+            font-size: 2.2rem;
+            line-height: 1.05;
+        }
+
+        .section-heading p {
+            margin: 0;
+            color: var(--muted);
+            max-width: 560px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            padding: 28px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(59, 130, 246, 0.4);
+        }
+
+        .feature-card h3 {
+            margin-top: 0;
+            margin-bottom: 16px;
+            font-size: 1.2rem;
+        }
+
+        .feature-card p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.75;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .testimonial {
+            padding: 28px;
+            border-radius: 24px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(148,163,184,0.12);
+        }
+
+        .testimonial p {
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .testimonial strong {
+            display: block;
+            color: #f8fafc;
+            margin-bottom: 6px;
+        }
+
+        .footer {
+            padding: 32px 32px 48px;
+            text-align: center;
+            color: var(--muted);
+            border-top: 1px solid rgba(148, 163, 184, 0.12);
+        }
+
+        .footer nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .footer p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 960px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 64px 24px 32px;
+            }
+
+            .stats,
+            .features,
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero {
+                padding-top: 48px;
+            }
+
+            .hero-actions {
+                width: 100%;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Hello, World!</h1>
-        <p>This is a dummy HTML page.</p>
-        <button onclick="showMessage()">Click Me</button>
-    </div>
+    <header>
+        <a href="#" class="brand">LaunchPad</a>
+        <nav class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-    <script>
-        function showMessage() {
-            alert("Button clicked!");
-        }
-    </script>
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <span class="eyebrow">Built for high-growth teams</span>
+                <h1>Modern landing pages that help you launch faster.</h1>
+                <p>Design a polished, professional homepage in minutes with a responsive layout, sharp typography, and data-driven messaging that converts visitors into customers.</p>
+                <div class="hero-actions">
+                    <a href="#pricing" class="button-primary">Start Free Trial</a>
+                    <a href="#features" class="button-secondary">See Features</a>
+                </div>
+                <div class="stats">
+                    <div class="stat">
+                        <strong>10K+</strong>
+                        <span>Active users trusting our platform</span>
+                    </div>
+                    <div class="stat">
+                        <strong>99.9%</strong>
+                        <span>Uptime backed by SLA</span>
+                    </div>
+                    <div class="stat">
+                        <strong>25%</strong>
+                        <span>Higher conversion rates for customers</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80" alt="Landing page illustration">
+            </div>
+        </section>
+
+        <section id="features" class="section">
+            <div class="section-heading">
+                <div>
+                    <h2>Everything you need for a high-impact homepage</h2>
+                    <p>From hero sections and feature cards to testimonials and lead capture, every piece is created to keep visitors engaged.</p>
+                </div>
+            </div>
+            <div class="features">
+                <article class="feature-card">
+                    <h3>Fast setup</h3>
+                    <p>Launch a polished landing page quickly with clean layouts, flexible sections, and built-in responsiveness for mobile and desktop.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Flexible design</h3>
+                    <p>Use vibrant hero imagery, modern typography, and clear calls to action to create a premium brand experience.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Performance optimized</h3>
+                    <p>Lightweight CSS and a minimal structure keep page load times fast, which helps improve both engagement and SEO.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="testimonials" class="section">
+            <div class="section-heading">
+                <div>
+                    <h2>Trusted by teams around the world</h2>
+                    <p>Our customers love how simple it is to build a landing page that feels custom and converts better.</p>
+                </div>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <p>“LaunchPad helped us get our new product page online in under a day. The design looked professional and the CTA flow is perfect.”</p>
+                    <strong>Maria Lopez</strong>
+                    <span>Product Marketing Lead</span>
+                </div>
+                <div class="testimonial">
+                    <p>“We saw more signups within the first week thanks to the clean layout and clear messaging. It was the fastest landing page launch we’ve ever done.”</p>
+                    <strong>Jordan Park</strong>
+                    <span>Growth Manager</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="section">
+            <div class="section-heading">
+                <div>
+                    <h2>Simple plans for every stage</h2>
+                    <p>Get started with a free trial or scale up with premium features as your needs grow.</p>
+                </div>
+            </div>
+            <div class="features">
+                <article class="feature-card">
+                    <h3>Free</h3>
+                    <p>Build one landing page, use core components, and publish with a custom domain.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Pro</h3>
+                    <p>Unlock advanced sections, analytics, and priority support for growing teams.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Enterprise</h3>
+                    <p>Custom onboarding, team collaboration, and dedicated success support for larger organizations.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="footer">
+        <nav>
+            <a href="#features">Features</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <p>© 2026 LaunchPad. Crafted to help your landing page perform beautifully.</p>
+    </footer>
 </body>
 </html>
